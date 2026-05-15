@@ -107,6 +107,18 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 
 APK membutuhkan koneksi internet karena aplikasi terhubung ke backend API. Permission internet sudah ditambahkan di manifest Android release.
 
+## Verifikasi Build
+
+Terakhir diverifikasi:
+
+```bash
+flutter analyze
+flutter build apk --debug
+flutter build apk --release
+```
+
+Hasil build APK tidak disimpan di Git karena folder `build/` sudah masuk `.gitignore`.
+
 ## Catatan Keamanan JWT
 
 JWT disimpan menggunakan shared_preferences agar implementasi sederhana dan sesuai requirement. Untuk aplikasi produksi, pertimbangkan secure storage, refresh token flow, expiry handling yang lebih lengkap, dan proteksi tambahan pada perangkat.
